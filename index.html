@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReplenishOps — Post-Stocky PO Automation, Forecasting &amp; Landed COGS for Shopify</title>
+    <meta
+      name="description"
+      content="Drop-in post-Stocky Shopify purchase orders, deterministic EWMA lead-time forecasting, and exact integer-cents landed COGS valuation via public Shopify Admin GraphQL APIs."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">ReplenishOps</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#pricing">Pricing</a>
+          <a href="#stocky-migration">10-Min Stocky Switch</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Public Shopify Admin GraphQL v2026-01 · Shopify Billing API · 14-Day Free Trial</p>
+          <h1>Post-Stocky purchase orders, reorder alerts &amp; landed COGS — without $350/mo ERP bloat.</h1>
+          <p class="subtitle">
+            Built for 200–15,000 SKU Shopify brands replacing Stocky. Forecast SKU stockouts with deterministic EWMA
+            math, generate supplier POs honoring MOQs and case packs, allocate freight &amp; customs duties with zero
+            penny drift, and sync received quantities directly back to Shopify Admin Inventory.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="container">
+          <h2>Transparent Self-Serve Pricing (Shopify Billing API)</h2>
+          <p style="color: var(--ink-muted); margin-bottom: 24px">
+            Every plan includes a 14-day free trial and 1-click Stocky CSV import.
+          </p>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>SKU Limit</th>
+                <th>Monthly Price</th>
+                <th>Included Capabilities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Starter</strong></td>
+                <td class="mono">Up to 750 SKUs</td>
+                <td class="mono">$59/mo</td>
+                <td>EWMA velocity forecasting, stockout alerts, vendor PO drafts, 1-click Stocky CSV import</td>
+              </tr>
+              <tr>
+                <td><strong>Growth</strong></td>
+                <td class="mono">Up to 3,500 SKUs</td>
+                <td class="mono">$119/mo</td>
+                <td>Everything in Starter + partial PO receiving, short-ship variance logs, freight/duty Landed COGS</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-Warehouse</strong></td>
+                <td class="mono">Up to 15,000 SKUs</td>
+                <td class="mono">$229/mo</td>
+                <td>Everything in Growth + multi-location inventory deltas, WAC valuation snapshots, cost spike alerts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="stocky-migration">
+        <div class="container">
+          <h2>Switch from Shopify Stocky in Under 10 Minutes</h2>
+          <div class="two-col">
+            <article class="doc-block">
+              <h3>1-Click Stocky CSV Migration</h3>
+              <ol>
+                <li>Export your vendor &amp; SKU cost CSV from Stocky (<code>SKU</code>, <code>Vendor</code>, <code>Cost Price</code>, <code>Lead Time</code>, <code>MOQ</code>, <code>Case Pack</code>).</li>
+                <li>Install <strong>ReplenishOps</strong> from the Shopify App Store and open <strong>Landed COGS &amp; Stocky Import</strong>.</li>
+                <li>Upload your Stocky CSV to populate all supplier lead times, MOQs, and baseline unit costs automatically.</li>
+                <li>Review your prioritized stockout list and generate supplier-grouped Draft POs in one click.</li>
+              </ol>
+            </article>
+            <article class="doc-block">
+              <h3>Public API &amp; Accounting Accuracy Guarantee</h3>
+              <ul>
+                <li><strong>Public Shopify Scopes Only:</strong> <code>read_products</code>, <code>read_inventory</code>, <code>write_inventory</code>, <code>read_orders</code>, <code>read_locations</code> — zero private or deprecated Stocky endpoints.</li>
+                <li><strong>Exact Integer-Cents Landed COGS:</strong> Allocates freight, tariffs, and customs duties via Hamilton Largest Remainder rounding so totals always balance to the exact penny for Xero and QuickBooks.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ReplenishOps · Built on Public Shopify Admin GraphQL &amp; Billing APIs</span>
+        <span>
+          <a href="./privacy.html">Privacy Policy</a> ·
+          <a href="./terms.html">Terms of Service</a> ·
+          <a href="./support.html">Support (&lt;24h SLA)</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
