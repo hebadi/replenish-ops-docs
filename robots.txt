@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hebadi.github.io/replenish-ops-docs/sitemap.xml

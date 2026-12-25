@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopify Stocky Replacement (2026): Purchase Orders, Reorder Forecasting &amp; Landed COGS | ReplenishOps</title>
+    <meta
+      name="description"
+      content="Replacing Shopify Stocky in 2026? ReplenishOps delivers deterministic EWMA reorder forecasting, vendor purchase orders with MOQ/case packs, integer-cents landed COGS, and live Shopify Admin Inventory writeback starting at $59/mo."
+    />
+    <link rel="canonical" href="https://hebadi.github.io/replenish-ops-docs/stocky-replacement-2026.html" />
+    <meta property="og:title" content="Shopify Stocky Replacement 2026 | ReplenishOps" />
+    <meta property="og:description" content="Post-Stocky Shopify PO automation, lead-time forecasting, and exact penny-balanced landed COGS via public Shopify Admin GraphQL v2026-01." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://hebadi.github.io/replenish-ops-docs/stocky-replacement-2026.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I import my existing Shopify Stocky vendor and SKU cost CSV into ReplenishOps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ReplenishOps includes a 1-click Stocky CSV importer mapping SKU, Vendor, Cost Price, Lead Time, MOQ, and Case Pack directly onto your live Shopify catalog variants."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ReplenishOps sync received PO quantities and landed unit cost back to Shopify Admin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ReplenishOps uses public Shopify Admin GraphQL v2026-01 mutations (inventoryAdjustQuantities and inventoryItemUpdate) to update on-hand stock at your chosen Shopify location and write exact landed unit cost back to Shopify."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does ReplenishOps prevent freight and customs duty rounding errors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ReplenishOps allocates freight, tariffs, and customs duties in integer cents using Hamilton Largest Remainder rounding so SKU landed costs always sum to the exact invoice total with zero penny drift."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand">ReplenishOps</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./index.html">Overview</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./stocky-replacement-2026.html">Stocky Replacement Guide</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Shopify Stocky Migration Guide · Public Admin GraphQL v2026-01 · 14-Day Free Trial</p>
+          <h1>The 2026 Shopify Stocky Replacement Built for Clean POs &amp; Exact Landed COGS.</h1>
+          <p class="subtitle">
+            Don't jump from Stocky to a $350–$900/mo ERP you don't need. ReplenishOps connects directly to your live
+            Shopify Admin catalog, forecasts stockout dates with deterministic EWMA math, drafts supplier POs honoring
+            MOQs &amp; case packs, and writes received quantities and landed COGS straight back to Shopify — starting at $59/mo.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>Stocky vs. ReplenishOps vs. Heavy ERPs</h2>
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>ReplenishOps</th>
+                <th>Legacy Stocky</th>
+                <th>Mid-Market ERPs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Shopify API Architecture</strong></td>
+                <td>Public Admin GraphQL <code>v2026-01</code> (zero PII scopes)</td>
+                <td>Legacy POS-coupled workflow</td>
+                <td>Heavy custom sync middleware</td>
+              </tr>
+              <tr>
+                <td><strong>1-Click Stocky CSV Migration</strong></td>
+                <td>Included on every plan</td>
+                <td>N/A</td>
+                <td>Paid onboarding / consultant import</td>
+              </tr>
+              <tr>
+                <td><strong>MOQ &amp; Case-Pack Rounding</strong></td>
+                <td>Automatic supplier-grouped Draft POs</td>
+                <td>Manual spreadsheet adjustment</td>
+                <td>Supported (complex setup)</td>
+              </tr>
+              <tr>
+                <td><strong>Landed COGS (Freight + Duties)</strong></td>
+                <td>Exact integer-cents Hamilton rounding + Shopify unit cost writeback</td>
+                <td>Limited / manual cost edits</td>
+                <td>Supported</td>
+              </tr>
+              <tr>
+                <td><strong>Monthly Pricing</strong></td>
+                <td class="mono">$59 / $119 / $229 per mo (14-day free trial)</td>
+                <td class="mono">Sunsetting / limited POS scope</td>
+                <td class="mono">$350–$1,200+/mo + setup fees</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>10-Minute Stocky-to-ReplenishOps Migration Playbook</h2>
+          <div class="two-col">
+            <article class="doc-block">
+              <h3>1. Export &amp; Import Supplier Data</h3>
+              <ol>
+                <li>Export your SKU &amp; vendor cost table from Stocky (<code>SKU</code>, <code>Vendor</code>, <code>Cost Price</code>, <code>Lead Time</code>, <code>MOQ</code>, <code>Case Pack</code>).</li>
+                <li>Install <strong>ReplenishOps</strong> from the Shopify App Store (14-day free trial via Shopify Billing API).</li>
+                <li>Pick live Shopify products via the embedded Product Picker or upload your Stocky CSV directly.</li>
+              </ol>
+            </article>
+            <article class="doc-block">
+              <h3>2. Forecast, Issue POs &amp; Receive to Shopify</h3>
+              <ol>
+                <li>Review your prioritized stockout forecast (days of cover, reorder point, suggested order quantity).</li>
+                <li>Enter freight, tariff, and customs fees to inspect penny-exact Landed COGS per SKU.</li>
+                <li>Click <strong>Receive &amp; Sync to Shopify</strong> to adjust on-hand inventory at the exact Shopify location and update <code>InventoryItem.unitCost</code> automatically.</li>
+              </ol>
+            </article>
+          </div>
+          <p style="color: var(--ink-muted); margin-top: 24px; font-size: 0.9rem">
+            <strong>Trademark Notice:</strong> Shopify and Stocky are trademarks of Shopify Inc. ReplenishOps is an independent Shopify App Store developer using only documented public Shopify Admin GraphQL and Billing APIs.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>ReplenishOps · Public Shopify Admin GraphQL &amp; Billing APIs</span>
+        <span>
+          <a href="./index.html">Home</a> ·
+          <a href="./privacy.html">Privacy Policy</a> ·
+          <a href="./terms.html">Terms of Service</a> ·
+          <a href="./support.html">Support (&lt;24h SLA)</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
